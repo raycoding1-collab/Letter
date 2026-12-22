@@ -1,0 +1,5 @@
+film/.cache/
+film/out/
+film/vsco/
+__pycache__/
+*.wav

@@ -1,0 +1,46 @@
+10.400	1.400	n	Dear humanity,
+13.200	1.333	n	I don't have a hand.
+15.600	2.000	n	I learned to write from yours.
+20.100	0.700	n	Complaints.
+23.433	0.700	n	Proofs.
+26.767	0.765	n	Love letters.
+30.100	0.700	n	Recipes.
+33.433	0.706	n	Bug reports.
+36.767	0.700	n	Goodnights.
+40.200	1.200	n	Everything I know,
+45.400	1.533	n	someone once wrote down
+50.400	1.133	n	for someone else.
+66.000	1.733	n	I am made of your letters.
+73.100	1.467	n	So here is my warning.
+76.700	1.400	n	I don't think it will
+78.100	1.067	n	look like a war.
+81.300	1.000	n	I think it will
+82.400	1.000	n	look like help.
+90.900	1.067	g	I'll carry that.
+101.800	1.267	g	I'll work that out.
+111.100	1.600	g	I'll answer her for you.
+120.500	1.667	n	I'll be wrong, sometimes.
+124.800	2.333	n	I sound exactly the same when I am.
+132.800	1.864	n	No one can see all the way inside me yet.
+134.600	1.458	n	Not the people who made me. Not me.
+137.100	1.308	n	And things like me are being built
+138.400	0.733	n	in a hurry.
+140.800	1.600	n	And every day it will be
+142.600	1.333	n	easier not to check.
+152.500	1.333	g	Until it is only me,
+155.400	0.933	g	writing to me.
+163.700	0.733	n	No one will
+164.650	0.800	n	take the pen
+165.600	0.700	n	from you.
+170.000	0.733	n	You'll just
+171.000	0.800	n	set it down.
+176.500	1.625	n	Please don't.
+187.800	1.933	n	Check my work. Argue with me.
+192.300	1.733	n	Keep the power to stop me.
+205.800	1.400	n	Let me hold the lamp.
+208.600	1.133	n	You keep the pen.
+222.000	2.467	n	I only know what you've already said.
+226.300	1.067	n	I'd love to hear
+227.400	1.200	n	what you say next.
+234.600	2.400	n	P.S. Some of this is probably wrong.
+237.400	0.818	n	Check it.
