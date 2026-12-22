@@ -272,8 +272,8 @@ def starsc(c, t):
         if v > 0: c.drawLine(*a_, *b_, blur(stroke(MINT, 9, .35), 6)); c.drawLine(*a_, *b_, stroke(MINT, 2.4, .95))
     if sp >= 6: c.drawLine(*CSTAR[6], *(CSTAR[6] + (CSTAR[3] - CSTAR[6]) * ss(t, 6.7, 7.0)), stroke(MINT, 2.4, .95))
     for i, q in enumerate(CSTAR):
-        on = ss(sp, i - .3, i + .4) if t > 4.8 else 0
-        if on: glow(c, *q, 40, MINT, .9 * on); c.drawCircle(*q, 5, P('#ffffff', on)); c.drawCircle(*q, 15, stroke(MINT, 1.5, .8 * on)); c.drawString(CNAME[i], q[0] + 22, q[1] - 16, font('IMFeENrm28P', 23), P(MINT, .85 * on))
+        on = ss(sp, i - .5, i) * ss(t, 4.75, 5.0)
+        if on: glow(c, *q, 40, MINT, .9 * on); c.drawCircle(*q, 5, P('#ffffff', on)); c.drawCircle(*q, 15, stroke(MINT, 1.5, .8 * on)); c.drawString(CNAME[i], q[0] + (-28 if i == 0 else 22), q[1] + (46 if i == 0 else -16), font('IMFeENrm28P', 23), P(MINT, .85 * on))
     c.drawRect(skia.Rect(200, 640, 300, 880), tex('#2c2f58', 'mottle')); c.drawRoundRect(skia.Rect(188, 622, 312, 652), 10, 10, tex('#c6d0f6', 'mottle'))   # chimney, roof
     c.drawPath(poly([(-80, 1150), (-80, 960), (520, 742), (560, 742), (1240, 1000), (1700, 1160)]), tex('#232a58', 'brush')); c.drawPath(curve([(-90, 972), (180, 862), (420, 768), (540, 728), (680, 772), (980, 890), (1260, 1000), (1240, 1022), (960, 922), (680, 812), (540, 778), (420, 806), (180, 902), (-90, 1010)], True, .4), tex('#9fabdc', 'mottle'))
     for i in range(6): u_ = (t * .16 + i / 6) % 1; c.drawCircle(250 + 30 * math.sin(u_ * 5 + i) + u_ * 60, 610 - u_ * 260, 20 + 60 * u_, blur(P('#aab4dc', .16 * (1 - u_)), 14))
