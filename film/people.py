@@ -121,5 +121,7 @@ def bust(g, who, t, tilt=0, look=(0, 0), mood=0, blink=0, laugh=0, hands=None, r
     c.restore()
     if hands:
         for (hx, hy), sx in zip(hands, (-1, 1)):
-            g.b(tube([(sx * 84, 110), (hx + sx * 36, hy + 52), (hx, hy + 16)], [26, 22, 17]), cl, 20, 'knit'); g.b(capsule((hx, hy + 10), (hx - sx * 3, hy - 6), 12, 12), sk, 11)
+            slv = tube([(sx * 84, 110), (hx + sx * 36, hy + 52), (hx, hy + 16)], [26, 22, 17]); v = nrm(np.array([hx, hy + 16]) - np.array([hx + sx * 36, hy + 52])); n = np.array([-v[1], v[0]]); w = np.array([hx, hy + 16.])
+            c.save(); c.clipPath(slv, skia.ClipOp.kDifference, True); c.translate(0, 5); c.drawPath(slv, blur(P(mixc(shade(g.col(cl), .35), '#2c1a44', .4), .5), 9)); c.restore()
+            h0, h1 = w + v * 12, w + v * 28; g.b(capsule(h0, h1, 11.5, 12.5), sk, 11); g.b(capsule(h0 + v * 6 - n * sx * 7, h1 + v * 1 - n * sx * 13, 5.5, 4.4), sk, 5); g.b(slv, cl, 20, 'knit'); g.b(capsule(w + v * 9 + n * 12, w + v * 9 - n * 12, 6.5, 6.5), shade(cl, 1.1), 7, 'knit')
     c.restore()

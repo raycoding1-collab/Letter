@@ -68,11 +68,10 @@ def hw(c, t, text, face, size, x, y, t0, dur, col, a=1.0):
     s = Script(text, face, size); p = (t - t0) / dur; s.draw(c, x, y, p, col, a); q = s.tip(clamp(p)); return (x + q[0], y + q[1])
 def glide(fn, t, d=.15, thr=120):
     """fn(t) is where the nib is. When it jumps to a new line, carry the hand across instead of teleporting it. Returns (point, lift)."""
-    g = lambda q: np.array(fn(q), float)[:2]; a, b = g(t - d), g(t + d)
-    if np.hypot(*(b - a)) < thr: return g(t), 0.
-    lo, hi = t - d, t + d
-    for _ in range(9): m = (lo + hi) / 2; q = g(m); lo, hi = (m, hi) if np.hypot(*(q - a)) < np.hypot(*(q - b)) else (lo, m)
-    if np.hypot(*(g(hi) - g(lo))) < thr * .6: return g(t), 0.
+    g = lambda q: np.array(fn(q), float)[:2]; qs = np.linspace(t - d, t + d, 14); st = np.hypot(*np.diff([g(q) for q in qs], axis=0).T); i = int(st.argmax())
+    if st[i] < thr * .75: return g(t), 0.
+    lo, hi = qs[i], qs[i + 1]; a, b = g(lo), g(hi)
+    for _ in range(7): m = (lo + hi) / 2; q = g(m); lo, hi = (m, hi) if np.hypot(*(q - a)) < np.hypot(*(q - b)) else (lo, m)
     u = clamp((t - (lo - d)) / (2 * d)); e = smooth(u); p = g(min(t, lo)) * (1 - e) + g(max(t, hi)) * e; return p, math.sin(math.pi * u)
 def lines_tip(L):
     def fn(t):

@@ -61,7 +61,7 @@ class Hand:
     def skin(s, c, col='#c98a63', sleeve='#d9573b', light=(-.6, -.8), lit='#ffd9a8', dark=None, sleeve_from=2.5, armlen=26, a=1.0, nails=True, line=1.0, rim=.55, top=None, mid=None):
         dark = mixc(shade(col, .52), '#3a1c38', .35) if dark is None else dark; k = s.k; L = nrm(light)
         if sleeve == 'skin':
-            s._blob(c, capsule(s.P(np.array([0, .8, 0])), s.P(s.p['wr'] * armlen), 2.1 * k, 3.7 * k), col, dark, lit, L, 2.4 * k, a, rim); sleeve = None
+            s._blob(c, (fore := capsule(s.P(np.array([0, .8, 0])), s.P(s.p['wr'] * armlen), 2.1 * k, 3.7 * k)), col, dark, lit, L, 2.4 * k, a, rim); sleeve = None; under = (fore, 2.4)
         parts = []
         # palm: hull of a few spheres
         sp = [((1.6, .2, .1), 1.45), ((-1.6, .2, .1), 1.4), ((-2.5, 3.4, .6), 1.55), ((1.9, 3.0, .7), 1.7), ((2.6, 8.7, .1), 1.15), ((-2.85, 7.9, .3), 1.05), ((.75, 9.2, -.1), 1.15), ((-2.9, 6, .4), 1.15)]
@@ -74,10 +74,13 @@ class Hand:
             q = s.P(J); path = tube(q, R_ * k); z = s.Z(J[1:]).mean() if i < 4 else s.Z(J[1:]).mean() + .2; parts.append((z, i, path, (J, R_, lat, q)))
         if sleeve is not None:
             w = s.P(np.zeros(3)); e = s.P(s.p['wr'] * armlen); w1 = s.P(s.p['wr'] * sleeve_from); wrist = capsule(s.P(np.array([0, .8, 0])), s.P(s.p['wr'] * (sleeve_from + 1.5)), 2.1 * k, 2.25 * k)
-            s._blob(c, wrist, col, dark, lit, L, 2.0 * k, a, rim)
+            s._blob(c, wrist, col, dark, lit, L, 2.0 * k, a, rim); under = (wrist, 2.0)
         parts.sort(key=lambda q: q[0])
         if top is not None: parts = [q for q in parts if q[1] not in top] + [q for q in parts if q[1] in top]
-        c.drawPath(union(*[q[2] for q in parts]), tex(mixc(col, dark, .22), 'mottle', a=a))
+        c.drawPath(union(*[q[2] for q in parts]), tex(mixc(col, dark, .22), 'mottle', a=a)); (a >= 1) and s._blob(c, under[0], col, dark, lit, L, under[1] * k, a, rim)
+        def knuckles(c):   # where the palm lies over the fingers, let it melt into them too
+            if [q[1] for q in parts].index('palm') < 3: return
+            b0, b1 = s.P(np.array([0, 10.9, 0])), s.P(np.array([0, 7.2, 0])); g = skia.Paint(Shader=skia.GradientShader.MakeLinear([skia.Point(*b0), skia.Point(*b1)], [0x00000000, 0xFF000000])); g.setBlendMode(skia.BlendMode.kDstIn); np.hypot(*(b1 - b0)) > .8 * k and c.drawPaint(g)
         for z, i, path, info in parts:
             if mid is not None and top is not None and i == top[0]: mid(); mid = None
             r = 1.0 * k if i != 'palm' else 2.6 * k
@@ -86,7 +89,9 @@ class Hand:
                 st = stroke(dark, .16 * k * line); st.setShader(sh); st.setAlphaf(a); c.drawPath(path, st)
             fadeb = info is not None
             if fadeb: c.saveLayer(None, None)
-            s._blob(c, path, col, dark, lit, L, r, a, rim)
+            if i == 'palm' and a >= 1: c.saveLayer(None, None)
+            over = i == 'palm' and [q[1] for q in parts].index('palm') >= 3; s._blob(c, path, col, mixc(dark, col, .6) if over else dark, lit, L, r, a, rim)
+            if i == 'palm' and a >= 1: b0, b1 = s.P(np.array([0, -1.3, 0])), s.P(np.array([0, 2.6, 0])); g = skia.Paint(Shader=skia.GradientShader.MakeLinear([skia.Point(*b0), skia.Point(*b1)], [0x00000000, 0xFF000000])); g.setBlendMode(skia.BlendMode.kDstIn); np.hypot(*(b1 - b0)) > .8 * k and c.drawPaint(g); knuckles(c); c.restore()
             if fadeb:
                 q0, q1 = info[3][0], info[3][1]; v = q1 - q0; un = nrm(v); lo, hi = (.35, .75) if i == 4 else (-.05, .42)
                 g = skia.Paint(Shader=skia.GradientShader.MakeLinear([skia.Point(*(q0 + v * lo)), skia.Point(*(q0 + v * hi))], [0x00000000, 0xFF000000])); g.setBlendMode(skia.BlendMode.kDstIn)
@@ -100,7 +105,7 @@ class Hand:
             if nails and info is not None: s._nail(c, i, info, col, a)
         if sleeve is not None:
             w1 = s.P(s.p['wr'] * sleeve_from); e = s.P(s.p['wr'] * armlen); d = nrm(e - w1); n = np.array([-d[1], d[0]]); a0, a1 = 2.65 * k, 4.0 * k
-            body = curve([w1 + n * a0, w1 + d * 3 * k + n * a0 * 1.12, e + n * a1, e - n * a1, w1 + d * 3 * k - n * a0 * 1.12, w1 - n * a0], True, .4)
+            body = poly([w1 + n * a0, w1 + d * 3 * k + n * a0 * 1.12, e + n * a1, e - n * a1, w1 + d * 3 * k - n * a0 * 1.12, w1 - n * a0])
             c.save(); c.clipPath(body, skia.ClipOp.kIntersect, True); sd = mixc(shade(sleeve, .5), '#2a1840', .4)
             c.drawPaint(tex(sd, 'knit', scale=k / 26, a=a)); lp = tex(sleeve, 'knit', scale=k / 26, a=a); lp.setMaskFilter(skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, .5 * k)); c.save(); c.translate(*(L * 1.5 * k)); c.drawPath(body, lp); c.restore(); c.restore()
             cuff = capsule(w1 + n * a0 * .92 + d * .5 * k, w1 - n * a0 * .92 + d * .5 * k, .85 * k, .85 * k); s._blob(c, cuff, shade(sleeve, 1.06), sd, lit, L, .9 * k, a, .3)
