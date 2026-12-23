@@ -1,5 +1,5 @@
 #!/bin/bash
-# Build the film from nothing: ./make.sh [workers]   (needs ffmpeg, Python 3.11+, `pip install -r requirements.txt`; about 10 minutes on 4 cores)
+# Build the film from nothing: ./make.sh [workers]   (needs ffmpeg, Python 3.11+, `pip install -r requirements.txt`; about 20 minutes on 4 cores)
 set -e; cd "$(dirname "$0")"; W=${1:-4}; mkdir -p out
 python3 get_samples.py vsco; python3 cues.py; VSCO=vsco python3 score.py out/score.wav
 python3 -c "
