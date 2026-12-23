@@ -169,7 +169,7 @@ def p_phone(c, t):
                 break
             u = back(seg(t, d, d + .28), 1.8); w_ = f.measureText(s) + 44; x = 1084 - w_ if me else 776; ax = x + (w_ if me else 0); c.save(); c.translate(ax, y + 60); c.scale(u, u); c.translate(-ax, -y - 60); c.drawRoundRect(skia.Rect(x, y - 24, x + w_, y + 48), 30, 30, P('#ffb866' if me else '#e6ebff')); c.drawString(s, x + 22, y + 24, f, P('#2a2040')); c.restore()
     h.skin(c, '#e3ab84', '#8f86c8', top=[4], mid=ph, light=(-.5, -.8)); glow(c, 930, 420, 520, '#7f9cff', .10)
-PANELS = [(p_clay, 'Complaints.', '#f3dcb8', '#5a2f1c'), (p_proof, 'Proofs.', '#4a2a1c', '#c2452f'), (p_love, 'Love letters.', '#ffdfb8', '#e9b45c'), (p_recipe, 'Recipes.', '#fff3dc', '#2a5f78'), (p_bug, 'Bug reports.', '#b8ffd0', '#5dffa0'), (p_phone, 'Goodnights.', '#ffe0b8', '#ffb866')]
+PANELS = [(p_clay, 'Complaints.', '#f3dcb8', '#d8653a'), (p_proof, 'Proofs.', '#4a2a1c', '#c2452f'), (p_love, 'Love letters.', '#ffdfb8', '#e9b45c'), (p_recipe, 'Recipes.', '#fff3dc', '#2a5f78'), (p_bug, 'Bug reports.', '#b8ffd0', '#5dffa0'), (p_phone, 'Goodnights.', '#ffe0b8', '#ffb866')]
 BAR = 10 / 3
 def panel_x(t):
     """Whip from surface to surface, one per bar, starting at t=20."""
@@ -188,7 +188,7 @@ def cave_eras(c, t):
                 me = skia.PathMeasure(curve([(860, 905), (1000, 916), (1260, 906), (1560, 918), (1930, LINEY)]), False); d = skia.Path(); me.getSegment(0, me.getLength() * smooth(u), d, True); c.drawPath(d, stroke('#c2502c', 9, .9))
             chorus(c, t, "Dear humanity,", 1330, 380, 10.4, 118); say(c, t, "I don't have a hand.", 1340, 545, 13.2, None, 70, '#f7e2c4'); say(c, t, "I learned to write from yours.", 1340, 655, 15.6, None, 70, '#f7e2c4')
         else:
-            fn, cap, col, lc = PANELS[i - 1]; tl = t - (20 + (i - 1) * BAR); dz = 1 + .012 * tl; light_ = i == 2; c.save(); c.translate(960, 540); c.scale(dz, dz); c.translate(-960, -540); fn(c, tl); c.restore()
+            fn, cap, col, lc = PANELS[i - 1]; tl = t - (20 + (i - 1) * BAR); dz = 1.022 + .012 * tl; light_ = i == 2; c.save(); c.translate(960, 540); c.scale(dz, dz); c.translate(-960, -540); fn(c, tl); c.restore()
             if not light_: c.drawRect(skia.Rect(0, 800, 1920, 1080), lin((0, 800), (0, 1080), [K('#0a0614', 0), K('#0a0614', .78 if i == 4 else .5)]))
             c.drawPath(curve([(-6, LINEY), (400, LINEY - 7), (960, LINEY + 6), (1500, LINEY - 5), (1926, LINEY)]), stroke(lc, 8, .95)); say(c, tl, cap, 110, LINEY - 26, .1, None, 104, col, cps=17, align='l', glow_=0 if light_ else .3, wet=None)
         c.restore()
